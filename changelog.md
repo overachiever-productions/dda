@@ -1,7 +1,7 @@
 # Change Log
 
 ## [5.4] - 2021-08-05
-Transformation and JSON-encoding bug-fixes.
+Transformation and JSON-encoding bug-fixes...
 
 ### Fixes
 - Bug-Fix to address problems with `@TransformOutput = 0` against `dda.get_audit_data` - where 'non-transformed' data was either MISSING or accidentally transformed. It's now correctly NOT transformed and no longer accidentally missing (i.e., feature works as expected). 

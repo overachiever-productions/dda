@@ -33,7 +33,7 @@ function Build-DdaTestEnvironment {
 		
 		if ($results) {
 			if ($false -eq $Force) {
-				throw "Specified -TargetDatabase )[$TargetDatabase]) already exists. Use -Force DROP/overwrite - or specify a different -TargetDatabase.";
+				throw "Specified -TargetDatabase )[$TargetDatabase]) already exists. Use -Force to DROP/overwrite - or specify a different -TargetDatabase.";
 			}
 			
 			$ddl = "USE [master];`r`nALTER DATABASE [$TargetDatabase] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;`r`nDROP DATABASE [$TargetDatabase];";
@@ -278,7 +278,7 @@ function Build-DdaTestEnvironment {
 
 $creds = Get-Credential -UserName sa;
 
-# Build-DdaTestEnvironment -TargetSqlServer "dev.sqlserver.id" -TargetDatabase "dda_test" -SqlCredential $creds -Force;
-Deploy-Tests -TargetSqlServer "dev.sqlserver.id" -TargetDatabase "dda_test" -SqlCredential $creds;
+Build-DdaTestEnvironment -TargetSqlServer "dev.sqlserver.id" -TargetDatabase "dda_test" -SqlCredential $creds -Force;
+#Deploy-Tests -TargetSqlServer "dev.sqlserver.id" -TargetDatabase "dda_test" -SqlCredential $creds;
 
 

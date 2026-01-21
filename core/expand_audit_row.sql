@@ -72,7 +72,7 @@ AS
 		[change_details]
 	)
 	EXEC dda.[get_audit_data]
-		@AuditID = @AuditId,
+		@StartAuditId = @AuditId,
 		@TransformOutput = @TransformOutput,
 		@FromIndex = 1,
 		@ToIndex = 1;
