@@ -1,5 +1,24 @@
 # Change Log
 
+## [5.6] - 2026-01-21
+Bug Fix + Impersonation Detection + Tests Revamp. 
+
+### Fixes 
+- Corrected an issue where UPDATEs that ONLY change case of columns/text (e.g., changing `[file_path]` from, say, '`E:\uploads\x\photo1.JPEG` to `E:\uploads\x\PHOTO1.jpeg`) were being coded/defined as ROTATE operations (UPDATEs that "only spin the wheels - and don't actually change data"). (Future versions will likely allow for the OPTION to treat these case-only changes as 'COLLATE' operations - instead of UPDATE or ROTATE operations). 
+- Triggers now CAPTURE both the `[original_login]` AND `[executing_user]` into the `dda.audits` table - to address scenarios where modifications are made via IMPERSONATION (see the breaking change below).
+
+### Changes
+- **BREAKING CHANGE:** The `dda.audits.[user]` column has been renamed to `[executing_user]` - and an additional column, `dda.audits.[original_login]` has been added - to address IMPERSONATION (e.g., `EXECUTE AS`). This in turn, means that: 
+    - `dda.get_audit_data` now projects/returns `[original_login]` and INSTEAD of `[user]`  (i.e., column-name change). 
+    - Similarly, the `dda.get_audit_data` parameter `@TargetUsers` has been renamed to `@TargetLogins`
+    - **NOTE:** `@TargetLogins` currently ONLY filters against the `[original_login]` audit-data column. A future version MIGHT enable this to also filter against matches in `[executing_user]` and/or a new parameter MIGHT be added to address filtering against the `[executing_user]` column.
+- **Breaking Change:** `dda.get_audit_data`'s `@AuditID` has been renamed to better identify that it's the STARTing audit ID - i.e., `@AuditID` => `@StartAuditId` (and a case-change to make Id more inline with naming conventions also was applied).
+- Full revamp of unit-tests to simplify deployment of unit tests into "not my desktop" environments.
+
+### Known Issues
+- Unit Tests lack documentation. 
+- Potential for SOME performance issues with `dda.get_audit_data` against one or more HUGE modifications (i.e., single UPDATE/INSERT/DELETE operations against 100s (of wider tables) or 1000s of modified rows). 
+
 ## [5.4] - 2021-08-05
 Transformation and JSON-encoding bug-fixes...
 
